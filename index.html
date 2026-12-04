@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<!-- 上面这一行是"文件说明书"，告诉浏览器：这是一个 HTML5 网页。每个 html 文件第一行都这么写 -->
+<html lang="zh-CN">
+<!-- <html> 是整个网页的大盒子，开始标签在第一行，结束标签在文件最末尾的 </html> 处。
+     lang="zh-CN" 表示这个页面的语言是简体中文，方便浏览器和搜索引擎识别 -->
+
+<head>
+  <!-- <head> 里放的是"设置信息"，这些内容不会显示在页面上，但浏览器要用它来正确打开网页 -->
+
+  <meta charset="UTF-8" />
+  <!-- 声明用 UTF-8 编码保存和打开文件。不加这行，中文很容易变成乱码 -->
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- 这行是"手机端能正常显示"的关键：让页面宽度 = 手机屏幕宽度，初始缩放 1 倍 -->
+
+  <title>孙楠 | 个人作品集</title>
+  <!-- 浏览器标签页上显示的文字（收藏网页时也是这个标题） -->
+
+  <link rel="stylesheet" href="style.css" />
+  <!-- 把同目录下的 style.css 引进来。分工是：html 管"有什么内容"，css 管"长什么样"。
+       href="style.css" 是相对路径，意思是"和我放在同一个文件夹里的 style.css" -->
+</head>
+
+<body>
+  <!-- <body> 里面才是用户真正能看到的全部内容 -->
+
+  <!-- ========== 第一部分：顶部导航栏 ========== -->
+  <header class="navbar" id="navbar">
+    <!-- class="navbar" 给 CSS 用来挑选元素改样式；id="navbar" 给 JS 用来找到这个元素 -->
+
+    <div class="nav-inner">
+      <!-- 里面再套一层，用来限制最大宽度并让内容居中 -->
+
+      <a href="#top" class="logo">
+        <span class="logo-dot"></span>
+        <!-- 这是一个空的 span，靠 CSS 画成小圆点，当 logo 用。
+             好处是：不需要任何图片文件，纯 CSS 就能有图标 -->
+        孙楠
+        <!-- 改成你自己的名字 -->
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <!-- 这四个链接点下去会跳到页面对应的板块（#about 表示页面里 id 是 about 的那块） -->
+        <a href="#about">关于我</a>
+        <a href="#skills">技能</a>
+        <a href="#works">作品</a>
+        <a href="#contact">联系</a>
+      </nav>
+
+      <button class="nav-toggle" id="navToggle" aria-label="展开导航菜单">
+        <!-- 手机上显示的"三条横线"按钮。里面的三个 span 就是三条线，靠 CSS 排版 -->
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ========== 第二部分：个人介绍（首屏 Hero） ========== -->
+  <main id="top">
+    <!-- <main> 表示"页面的主要内容区"，一个页面只用一个，方便屏幕阅读器和搜索引擎理解结构 -->
+
+    <section class="hero" id="about">
+      <div class="hero-inner">
+
+        <p class="hero-tag">你好，我是</p>
+
+        <h1 class="hero-title">孙楠<span class="blink">_</span></h1>
+        <!-- 修改名字的位置：改动 h1 标签里的"孙楠"四个字就行，
+             后面的 <span class="blink">_</span> 是一个会闪烁的下划线光标效果 -->
+
+        <p class="hero-subtitle">
+          云计算专业在读学生 &nbsp;/&nbsp; 网络运维方向 &nbsp;/&nbsp; 正在从零学建站
+        </p>
+
+        <p class="hero-desc">
+          这里放一段自我介绍：我在学什么、做过哪些课程实验、对哪块技术最感兴趣。
+          比如"熟悉 Linux 基础命令，跟着教程搭过 Nginx 静态站点，正在学习 Docker 和云服务器的基础运维"。
+          这段话建议写 2~3 句，真实、具体，比空泛的形容词有用得多。
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#works">看看我的作品</a>
+          <a class="btn btn-ghost" href="#contact">联系我</a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========== 第三部分：技能列表 ========== -->
+    <section class="section" id="skills">
+      <div class="section-inner">
+
+        <h2 class="section-title">技能栈</h2>
+        <p class="section-desc">下面是占位内容，按你真实的掌握程度改成自己的。</p>
+
+        <ul class="skill-list">
+          <!-- 每一项就是一个 <li>，想加技能就复制一行 li 改文字 -->
+
+          <li class="skill-item">
+            <span class="skill-icon">
+              <!-- 内联 SVG 图标：直接写在 HTML 里的矢量图代码，不依赖任何图片文件和网络 -->
+              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+                <path d="M6 18h12M12 6v9M8.5 10.5 12 7l3.5 3.5" />
+              </svg>
+            </span>
+            <div class="skill-text">
+              <h3>Linux 基础</h3>
+              <p>会常用命令、改文件权限、看日志排错（这是运维的基本功）</p>
+            </div>
+            <span class="skill-level">入门</span>
+          </li>
+
+          <li class="skill-item">
+            <span class="skill-icon">
+              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+                <rect x="4" y="4" width="16" height="5" rx="1.5" />
+                <rect x="4" y="15" width="16" height="5" rx="1.5" />
+                <path d="M12 9v6" />
+              </svg>
+            </span>
+            <div class="skill-text">
+              <h3>云服务器与 Nginx</h3>
+              <p>能买一台云主机、装环境、把静态网页放到服务器上让人访问</p>
+            </div>
+            <span class="skill-level">学习中</span>
+          </li>
+
+          <li class="skill-item">
+            <span class="skill-icon">
+              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+                <circle cx="12" cy="12" r="3" />
+                <circle cx="5" cy="6" r="2" />
+                <circle cx="19" cy="18" r="2" />
+                <path d="M7 7l3.4 3.4M13.6 13.6 17 16" />
+              </svg>
+            </span>
+            <div class="skill-text">
+              <h3>网络基础</h3>
+              <p>理解 IP / 子网掩码 / 端口 / DNS 解析，会抓包看请求（ping、telnet、curl）</p>
+            </div>
+            <span class="skill-level">入门</span>
+          </li>
+
+          <li class="skill-item">
+            <span class="skill-icon">
+              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+                <path d="M8 16l-4-4 4-4M16 8l4 4-4 4M13.5 5l-3 14" />
+              </svg>
+            </span>
+            <div class="skill-text">
+              <h3>HTML / CSS / JS</h3>
+              <p>能看懂网页结构、改样式、写几行简单交互——就是这个网站本身</p>
+            </div>
+            <span class="skill-level">入门</span>
+          </li>
+
+          <li class="skill-item">
+            <span class="skill-icon">
+              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+                <path d="M4 7h16M4 12h16M4 17h10" />
+              </svg>
+            </span>
+            <div class="skill-text">
+              <h3>Shell 脚本</h3>
+              <p>会写简单脚本批量重启服务、定时备份文件</p>
+            </div>
+            <span class="skill-level">练习中</span>
+          </li>
+
+          <li class="skill-item">
+            <span class="skill-icon">
+              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+                <path d="M12 3l7 4v10l-7 4-7-4V7z" />
+                <path d="M12 3v18M5 7l14 10M19 7L5 17" />
+              </svg>
+            </span>
+            <div class="skill-text">
+              <h3>Docker（进行中）</h3>
+              <p>会拉镜像、跑容器、把 Nginx 一键跑起来</p>
+            </div>
+            <span class="skill-level">刚入门</span>
+          </li>
+
+        </ul>
+      </div>
+    </section>
+
+    <!-- ========== 第四部分：作品案例三张卡片 ========== -->
+    <section class="section" id="works">
+      <div class="section-inner">
+
+        <h2 class="section-title">作品案例</h2>
+        <p class="section-desc">把这里换成你真实做过的东西：课程设计、实验报告、自己搭的小项目都行。</p>
+
+        <div class="cards">
+          <!-- 一张卡片 = 一个 article。想加作品就复制一整段 article 再改内容 -->
+
+          <article class="card">
+            <div class="card-thumb">
+              <!-- 没有真实截图时，用这个渐变占位块当"缩略图"，不引用任何图片文件 -->
+              <svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true">
+                <path d="M4 17l5-6 4 4 3-4 4 6" />
+                <circle cx="8" cy="7" r="1.6" />
+              </svg>
+            </div>
+            <div class="card-body">
+              <p class="card-tag">课程实验</p>
+              <h3 class="card-title">作品名称一</h3>
+              <p class="card-desc">
+                一句话说明它是什么、你做了什么、用了哪些技术。
+                例如："在阿里云 ECS 上部署 Nginx，让同学通过公网 IP 访问到我的页面。"
+              </p>
+              <a class="card-link" href="#">查看详情 →</a>
+              <!-- href="#" 表示暂时不跳转，等你有详情页再换成真实链接 -->
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-thumb">
+              <svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="14" rx="2" />
+                <path d="M7 21h10M12 18v3M7.5 8.5l2 2-2 2M13 12.5h3" />
+              </svg>
+            </div>
+            <div class="card-body">
+              <p class="card-tag">运维脚本</p>
+              <h3 class="card-title">作品名称二</h3>
+              <p class="card-desc">
+                说明这个作品解决了什么小问题。比如："写了个 shell 脚本，每天自动检查服务状态并记录到日志。"
+              </p>
+              <a class="card-link" href="#">查看详情 →</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-thumb">
+              <svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true">
+                <path d="M3 9l9-6 9 6v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                <path d="M9 21V12h6v9" />
+              </svg>
+            </div>
+            <div class="card-body">
+              <p class="card-tag">个人项目</p>
+              <h3 class="card-title">作品名称三</h3>
+              <p class="card-desc">
+                这个就是我正在看的网站："纯 HTML + CSS + JS 写的作品集，没有任何外部依赖，双击就能离线打开。"
+              </p>
+              <a class="card-link" href="#">查看详情 →</a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 第五部分：联系方式 ========== -->
+    <section class="section" id="contact">
+      <div class="section-inner">
+
+        <h2 class="section-title">联系我</h2>
+        <p class="section-desc">把下面的占位内容换成你真实的邮箱、GitHub 或微信号。</p>
+
+        <div class="contact-box">
+
+          <a class="contact-item" href="mailto:your-name@example.com">
+            <!-- mailto: 是一个特殊链接，点击后会调用系统默认邮件软件并填好收件人 -->
+            <span class="contact-icon">
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="14" rx="2" />
+                <path d="M3.5 7l8.5 6 8.5-6" />
+              </svg>
+            </span>
+            <span class="contact-label">邮箱</span>
+            <span class="contact-value">your-name@example.com</span>
+          </a>
+
+          <a class="contact-item" href="https://github.com/" target="_blank" rel="noopener">
+            <!-- target="_blank" 表示在新标签页打开；rel="noopener" 是安全写法，建议保留。
+                 注意：这里只是"点击后去 GitHub"的链接，页面本身不加载任何外部资源，所以离线照样能打开 -->
+            <span class="contact-icon">
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M3.5 9h17M3.5 15h17M12 3v18" />
+              </svg>
+            </span>
+            <span class="contact-label">GitHub</span>
+            <span class="contact-value">github.com/你的账号</span>
+          </a>
+
+          <a class="contact-item" href="#">
+            <span class="contact-icon">
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                <path d="M4 5h16v11H9l-5 3V5z" />
+              </svg>
+            </span>
+            <span class="contact-label">微信</span>
+            <span class="contact-value">your-wechat-id</span>
+          </a>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========== 第六部分：页脚 ========== -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <p>© <span id="year">2026</span> 孙楠 · 用 HTML / CSS / JS 手写</p>
+      <!-- 上面的"孙楠"也记得改；脚本会自动把年份改成当前年份 -->
+      <p class="footer-note">本站无任何外部依赖，可离线打开</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <!-- 把脚本文件引进来。放在 body 末尾，是为了让上面的内容先加载完，脚本再去找它们 -->
+
+</body>
+</html>
